@@ -47,3 +47,29 @@ ProductDemoScreen
 8. L'événement qui remonte : `onFavoriteClick`.
 9. Le clic ne change rien car aucun état n'est encore stocké ni modifié (vu plus tard).
 10. Les previews multiples permettent de vérifier plusieurs cas sans lancer l'application.
+
+## TP3 – Composants réutilisables
+
+- chaque petit composant accepte un `modifier: Modifier = Modifier` ;
+- `ProductCard` / `ProductCardContent` décident des espacements (`padding(bottom = …)`) ;
+- **padding externe** (l'écran éloigne la carte des bords) et **padding interne** (la carte éloigne son
+  contenu de ses bords) ;
+- `fillMaxWidth().padding(12.dp)` : l'ordre des modifiers compte ;
+- la carte est cliquable (`clickable`, `onProductClick`) avec `Role.Button` et une
+  `contentDescription` pour l'accessibilité ;
+- `ProductCardContent` est extrait de `ProductCard` (conteneur cliquable / contenu) ;
+- `FavoriteButton` accepte aussi un `modifier` (pleine largeur dans la carte).
+
+### Questions de compréhension
+
+1. Un `Modifier` change la taille, l'espace, l'apparence ou le comportement d'un composable.
+2. Accepter un `modifier` permet au parent de placer le composant comme il veut.
+3. Le padding de `ProductDemoScreen` est externe (autour de la carte), celui de `ProductCardContent`
+   est interne (autour du contenu).
+4. Les modifiers s'appliquent dans l'ordre, comme une suite de transformations.
+5. `ProductTitle` ne connaît pas son contexte : c'est au parent de décider de l'espace autour.
+6. `onProductClick` signale un clic sur la carte.
+7. Pas de navigation pour l'instant : la carte signale seulement l'événement.
+8. `Role.Button` indique que la carte se comporte comme un bouton.
+9. `contentDescription` décrit l'action pour les services d'accessibilité (lecteur d'écran).
+10. Plusieurs previews permettent de vérifier le composant dans plusieurs situations.
