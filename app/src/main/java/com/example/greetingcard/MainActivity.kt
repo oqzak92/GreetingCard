@@ -4,14 +4,15 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.greetingcard.ui.theme.GreetingCardTheme
@@ -23,8 +24,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             GreetingCardTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Zakariya",
+                    ProductDemoScreen(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -33,12 +33,102 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-// Carte de présentation : un texte sur un fond coloré
+// L'écran décide quoi afficher : il fournit les données à la carte
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Surface(color = Color.Magenta, modifier = modifier) {
+fun ProductDemoScreen(modifier: Modifier = Modifier) {
+    ProductCard(
+        name = "Sac à dos",
+        price = 49.99,
+        isAvailable = true,
+        isFavorite = false,
+        onFavoriteClick = {
+            // L'état n'est pas encore modifié (vu dans le bloc State Management)
+        },
+        modifier = modifier.padding(24.dp)
+    )
+}
+
+// Données qui descendent : name, price, isAvailable, isFavorite
+// Événement qui remonte : onFavoriteClick
+@Composable
+fun ProductCard(
+    name: String,
+    price: Double,
+    isAvailable: Boolean,
+    isFavorite: Boolean,
+    onFavoriteClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(modifier = modifier) {
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+            ProductTitle(name = name)
+            ProductPrice(price = price)
+            ProductAvailability(isAvailable = isAvailable)
+            FavoriteButton(
+                isFavorite = isFavorite,
+                onFavoriteClick = onFavoriteClick
+            )
+        }
+    }
+}
+
+@Composable
+fun ProductTitle(name: String) {
+    Text(text = name)
+}
+
+@Composable
+fun ProductPrice(price: Double) {
+    Text(text = "$price €")
+}
+
+@Composable
+fun ProductAvailability(isAvailable: Boolean) {
+    Text(
+        text = if (isAvailable) {
+            "Produit disponible"
+        } else {
+            "Produit indisponible"
+        }
+    )
+}
+
+@Composable
+fun FavoriteButton(
+    isFavorite: Boolean,
+    onFavoriteClick: () -> Unit
+) {
+    Button(onClick = onFavoriteClick) {
         Text(
-            text = "Hi, my name is $name!",
+            text = if (isFavorite) {
+                "★ Favori"
+            } else {
+                "☆ Ajouter aux favoris"
+            }
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ProductDemoScreenPreview() {
+    GreetingCardTheme {
+        ProductDemoScreen()
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ProductCardAvailablePreview() {
+    GreetingCardTheme {
+        ProductCard(
+            name = "Sac à dos",
+            price = 49.99,
+            isAvailable = true,
+            isFavorite = false,
+            onFavoriteClick = {},
             modifier = Modifier.padding(24.dp)
         )
     }
@@ -46,8 +136,15 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun ProductCardUnavailableFavoritePreview() {
     GreetingCardTheme {
-        Greeting("Zakariya")
+        ProductCard(
+            name = "Casque audio",
+            price = 89.99,
+            isAvailable = false,
+            isFavorite = true,
+            onFavoriteClick = {},
+            modifier = Modifier.padding(24.dp)
+        )
     }
 }
